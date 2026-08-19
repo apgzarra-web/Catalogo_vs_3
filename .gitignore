@@ -1,0 +1,15 @@
+# Entornos virtuales
+venv/
+venv_nuevo/
+ENV/
+env/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+
+# OneDrive / Temporales del sistema
+~$*
+.DS_Store
