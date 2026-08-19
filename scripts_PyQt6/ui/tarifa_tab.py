@@ -62,19 +62,30 @@ class TarifaTab(QWidget):
 
     def _init_ui(self):
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setSpacing(15)
 
-        self.btn_generar = QPushButton("Generar tarifa")
-        self.btn_generar.setFixedHeight(40)
+        # Botón principal de acción (estilo unificado con Catálogo)
+        self.btn_generar = QPushButton("📊 Generar Tarifa")
+        self.btn_generar.setFixedHeight(45)
+        self.btn_generar.setStyleSheet(
+            "QPushButton { font-weight: bold; font-size: 14px; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; }"
+            "QPushButton:hover { background-color: #e4e4e4; }"
+        )
         self.btn_generar.clicked.connect(self.abrir_dialogo)
         layout.addWidget(self.btn_generar)
 
+        # Barra de progreso
         self.progreso = QProgressBar()
+        self.progreso.setValue(0)
         self.progreso.setVisible(False)
         layout.addWidget(self.progreso)
 
+        # Consola de registro (Logs)
         self.log = QTextEdit()
         self.log.setReadOnly(True)
-        self.log.setMinimumHeight(150)
+        self.log.setMinimumHeight(200)
+        self.log.setStyleSheet("background-color: #fafafa; border: 1px solid #ddd; font-family: Consolas, monospace;")
         layout.addWidget(self.log)
 
     def _consultar_datos_bd(self) -> dict:

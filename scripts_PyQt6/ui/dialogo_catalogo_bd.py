@@ -30,13 +30,20 @@ class DialogoCatalogo(QDialog):
         super().__init__(parent)
         self.productos_base = productos
         self.setWindowTitle("Opciones de Catálogo")
-        self.setMinimumWidth(600)
+        self.setMinimumWidth(1050) # Ampliamos un poco más para las 3 columnas holgadas
+        self.setMinimumHeight(650)
 
         layout = QVBoxLayout(self)
 
-        layout.addWidget(self._crear_seccion_proveedores(proveedores))
-        layout.addWidget(self._crear_seccion_familias(familias))
-        layout.addWidget(self._crear_seccion_denominaciones(denominaciones))
+        # --- SECCIÓN SUPERIOR: 3 Columnas en paralelo ---
+        columnas_superiores = QHBoxLayout()
+        columnas_superiores.addWidget(self._crear_seccion_proveedores(proveedores), 1)
+        columnas_superiores.addWidget(self._crear_seccion_familias(familias), 1)
+        columnas_superiores.addWidget(self._crear_seccion_denominaciones(denominaciones), 1)
+        
+        layout.addLayout(columnas_superiores)
+
+        # --- SECCIONES INFERIORES ---
         layout.addWidget(self._crear_seccion_territorio())
         layout.addWidget(self._crear_seccion_opciones())
         layout.addWidget(self._crear_seccion_salida())
@@ -49,6 +56,7 @@ class DialogoCatalogo(QDialog):
     def _crear_lista_checkeable(self, datos: dict) -> QListWidget:
         """Helper compartido para las tres listas de filtro."""
         lista = QListWidget()
+        lista.setMinimumHeight(130)
         lista.setSelectionMode(QListWidget.SelectionMode.NoSelection)
         for codigo, info in datos.items():
             item = QListWidgetItem(f"{codigo} - {info.get('nombre', '')}")

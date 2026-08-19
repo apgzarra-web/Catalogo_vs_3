@@ -44,9 +44,10 @@ class ProductosTab(QWidget):
     # ------------------------------------------------------------------
 
     def init_ui(self):
+        # Layout principal horizontal unificado
         layout = QHBoxLayout(self)
 
-        # Panel izquierdo — buscador + tabla
+        # Panel izquierdo — Buscador + Tabla
         panel_izq = QVBoxLayout()
 
         self.tabla = QTableWidget()
@@ -64,29 +65,31 @@ class ProductosTab(QWidget):
         panel_izq.addWidget(self.buscador)
         panel_izq.addWidget(self.tabla)
 
-        # Botones debajo de la tabla
-        botones = QHBoxLayout()
-        self.btn_add    = QPushButton("➕ Añadir")
-        self.btn_edit   = QPushButton("✏️ Editar")
-        self.btn_delete = QPushButton("🗑️ Eliminar")
-        for btn in [self.btn_add, self.btn_edit, self.btn_delete]:
-            botones.addWidget(btn)
-        panel_izq.addLayout(botones)
-
         layout.addLayout(panel_izq, 3)
 
-        # Panel derecho — foto
+        # Panel derecho — Foto + Botones de acción verticales
         panel_der = QVBoxLayout()
 
         self.label_foto = QLabel("Sin foto")
-        self.label_foto.setFixedSize(200, 250)
-        self.label_foto.setStyleSheet("border: 1px solid #ddd; background: #fff;")
+        self.label_foto.setFixedSize(200, 220)
+        self.label_foto.setStyleSheet(
+            "border: 1px solid #ddd; background: #fafafa; border-radius: 4px;"
+        )
         self.label_foto.setAlignment(Qt.AlignmentFlag.AlignCenter)
         panel_der.addWidget(self.label_foto)
+
+        self.btn_add    = QPushButton("➕ Añadir Producto")
+        self.btn_edit   = QPushButton("✏️ Editar Producto")
+        self.btn_delete = QPushButton("🗑️ Eliminar Producto")
+        
+        for btn in [self.btn_add, self.btn_edit, self.btn_delete]:
+            panel_der.addWidget(btn)
+            
         panel_der.addStretch()
 
         layout.addLayout(panel_der, 1)
 
+        # Conexiones
         self.btn_add.clicked.connect(self.abrir_dialogo_add)
         self.btn_edit.clicked.connect(self.abrir_dialogo_editar)
         self.btn_delete.clicked.connect(self.eliminar_producto)

@@ -33,17 +33,23 @@ class ActualizarPreciosTab(QWidget):
 
     def _init_ui(self):
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(15, 15, 15, 15)
+        layout.setSpacing(12)
+
+        # Sección superior: Selector de archivo
         layout.addWidget(self._crear_seccion_archivo())
 
+        # Etiqueta de resumen / estado
         self.lbl_resumen = QLabel("Selecciona un archivo Excel para comenzar.")
-        self.lbl_resumen.setStyleSheet("color: #555; padding: 4px;")
+        self.lbl_resumen.setStyleSheet("color: #555; font-size: 13px; padding: 2px;")
         layout.addWidget(self.lbl_resumen)
 
+        # Tabla de previsualización de cambios
         self.tabla = QTableWidget()
         self.tabla.setColumnCount(6)
         self.tabla.setHorizontalHeaderLabels([
-            "Codigo", "Descripcion",
-            "P.Venta actual", "P.Venta nuevo", "Diferencia",
+            "Código", "Descripción",
+            "P. Venta actual", "P. Venta nuevo", "Diferencia",
             "P.M.E. nuevo"
         ])
         self.tabla.horizontalHeader().setSectionResizeMode(
@@ -55,6 +61,7 @@ class ActualizarPreciosTab(QWidget):
         self.tabla.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         layout.addWidget(self.tabla)
 
+        # Botones de acción inferiores
         layout.addLayout(self._crear_botones_accion())
 
     def _crear_seccion_archivo(self) -> QWidget:

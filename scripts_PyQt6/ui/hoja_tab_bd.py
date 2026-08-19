@@ -45,7 +45,11 @@ class HojasTab(QWidget):
     # ------------------------------------------------------------------
 
     def init_ui(self):
-        layout = QVBoxLayout(self)
+        # Layout principal horizontal
+        layout = QHBoxLayout(self)
+
+        # Panel izquierdo — Buscador + Tabla
+        panel_izq = QVBoxLayout()
 
         self.tabla = QTableWidget()
         self.tabla.setColumnCount(3)
@@ -55,28 +59,28 @@ class HojasTab(QWidget):
         self.tabla.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         self.tabla.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.tabla.setColumnHidden(0, True)  # ID interno, no relevante para el usuario
-        self.tabla = QTableWidget()
-        self.tabla.setColumnCount(3)
-        self.tabla.setHorizontalHeaderLabels(["ID", "Nombre", "Orden"])
-        self.tabla.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        self.tabla.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
-        self.tabla.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        self.tabla.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
-        self.tabla.setColumnHidden(0, True)
 
         self.buscador = BuscadorTabla(self.tabla, placeholder="Buscar hoja...")
-        layout.addWidget(self.buscador)
-        layout.addWidget(self.tabla)
+        panel_izq.addWidget(self.buscador)
+        panel_izq.addWidget(self.tabla)
 
-        btn_layout = QHBoxLayout()
-        self.btn_nuevo   = QPushButton("➕ Nueva Hoja")
-        self.btn_editar  = QPushButton("✏️ Editar Hoja")
+        layout.addLayout(panel_izq, 3)
+
+        # Panel derecho — Botones de acción verticales (estilo unificado)
+        panel_der = QVBoxLayout()
+        panel_der.addSpacing(30)  # Un pequeño margen superior para alinear visualmente con la tabla
+
+        self.btn_nuevo    = QPushButton("➕ Nueva Hoja")
+        self.btn_editar   = QPushButton("✏️ Editar Hoja")
         self.btn_eliminar = QPushButton("🗑️ Eliminar Hoja")
 
         for btn in [self.btn_nuevo, self.btn_editar, self.btn_eliminar]:
-            btn_layout.addWidget(btn)
-        layout.addLayout(btn_layout)
+            panel_der.addWidget(btn)
 
+        panel_der.addStretch()
+        layout.addLayout(panel_der, 1)
+
+        # Conexiones
         self.btn_nuevo.clicked.connect(self.agregar_hoja)
         self.btn_editar.clicked.connect(self.editar_hoja)
         self.btn_eliminar.clicked.connect(self.eliminar_hoja)

@@ -20,3 +20,7 @@ configuracion/gestion.db
 venv/
 venv_nuevo/
 __pycache__/
+
+# Ignorar imágenes estáticas o de productos sueltas si no deben versionarse
+imagenes/Imagenes_estaticas/
+imagenes/productos/

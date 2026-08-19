@@ -17,5 +17,6 @@ ruta_imagenes = r"C:\Users\andresp\OneDrive - Industrial Zarracina\Escritorio\Ca
 
 RUTA_FOTO_SIDRA = r"C:\Users\andresp\OneDrive - Industrial Zarracina\Escritorio\Catalogo_vs_3\imagenes\Imagenes_estaticas\01.jpg"
 RUTA_FOTO_VINO = r"C:\Users\andresp\OneDrive - Industrial Zarracina\Escritorio\Catalogo_vs_3\imagenes\Imagenes_estaticas\02.jpg"
+RUTA_LOGO_ZARRA=r"C:\Users\andresp\OneDrive - Industrial Zarracina\Escritorio\Catalogo_vs_3\imagenes\Imagenes_estaticas\160741.png"
 
 ruta_db=r"C:\Users\andresp\OneDrive - Industrial Zarracina\Escritorio\Catalogo_vs_3\configuracion\gestion.db"

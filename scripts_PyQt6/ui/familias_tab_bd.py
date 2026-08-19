@@ -45,16 +45,12 @@ class FamiliasTab(QWidget):
     # ------------------------------------------------------------------
 
     def init_ui(self):
-        layout = QVBoxLayout(self)
+        # Layout principal horizontal (Idéntico a Proveedores y Denominaciones)
+        layout = QHBoxLayout(self)
 
-        # Preview logo
-        self.preview = QLabel("Selecciona una familia para ver su logo")
-        self.preview.setFixedSize(150, 150)
-        self.preview.setStyleSheet("border: 2px dashed #ccc; border-radius: 5px;")
-        self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(self.preview, alignment=Qt.AlignmentFlag.AlignCenter)
+        # Panel izquierdo — Buscador + Tabla
+        panel_izq = QVBoxLayout()
 
-        # Tabla
         self.tabla = QTableWidget()
         self.tabla.setColumnCount(4)
         self.tabla.setHorizontalHeaderLabels(["Código", "Nombre", "Descripción", "Orden"])
@@ -62,20 +58,35 @@ class FamiliasTab(QWidget):
         self.tabla.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.tabla.itemSelectionChanged.connect(self.mostrar_logo)
 
-        # Buscador — después de crear la tabla
         self.buscador = BuscadorTabla(self.tabla, placeholder="Buscar familia...")
-        layout.addWidget(self.buscador)
-        layout.addWidget(self.tabla)
+        panel_izq.addWidget(self.buscador)
+        panel_izq.addWidget(self.tabla)
 
-        # Botones
-        botones = QHBoxLayout()
-        self.btn_add    = QPushButton("➕ Añadir")
-        self.btn_edit   = QPushButton("✏️ Editar")
-        self.btn_delete = QPushButton("🗑️ Eliminar")
+        layout.addLayout(panel_izq, 3)
+
+        # Panel derecho — Logo + Botones de acción verticales
+        panel_der = QVBoxLayout()
+
+        self.preview = QLabel("Sin logo")
+        self.preview.setFixedSize(200, 200)
+        self.preview.setStyleSheet(
+            "border: 1px solid #ddd; background: #fafafa; border-radius: 4px;"
+        )
+        self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        panel_der.addWidget(self.preview)
+
+        self.btn_add    = QPushButton("➕ Añadir Familia")
+        self.btn_edit   = QPushButton("✏️ Editar Familia")
+        self.btn_delete = QPushButton("🗑️ Eliminar Familia")
+        
         for btn in [self.btn_add, self.btn_edit, self.btn_delete]:
-            botones.addWidget(btn)
-        layout.addLayout(botones)
+            panel_der.addWidget(btn)
+            
+        panel_der.addStretch()
 
+        layout.addLayout(panel_der, 1)
+
+        # Conexiones
         self.btn_add.clicked.connect(self.abrir_dialogo_add)
         self.btn_edit.clicked.connect(self.abrir_dialogo_editar)
         self.btn_delete.clicked.connect(self.eliminar_familia)
