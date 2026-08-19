@@ -12,4 +12,11 @@ __pycache__/
 
 # OneDrive / Temporales del sistema
 ~$*
-.DS_Store
+.DS_Store"salida/" 
+"*.db" 
+
+salida/
+configuracion/gestion.db
+venv/
+venv_nuevo/
+__pycache__/
